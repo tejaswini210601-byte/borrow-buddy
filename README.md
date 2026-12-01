@@ -4,7 +4,7 @@
 
 Borrow Buddy is a community borrowing and lending platform. People list things they rarely use, neighbours find them, request to borrow them for specific dates, and both sides track the item until it's returned.
 
-> 🚧 **Status:** Phases 1–5 complete: accounts, listings with photos, the full borrowing workflow and the member dashboard all work. See [Roadmap](#roadmap).
+> ✅ **Status:** All seven phases complete. The site is feature-complete and ready to deploy to Vercel — see [`DEPLOY.md`](DEPLOY.md) for the step-by-step guide.
 
 ---
 
@@ -173,7 +173,19 @@ Runs every migration on an in-memory Postgres ([PGlite](https://pglite.dev)) and
 
 ### Deployment (Vercel)
 
-_Added in Phase 7._
+See [`DEPLOY.md`](DEPLOY.md) for the full step-by-step guide. In short:
+
+1. Push this repo to GitHub.
+2. Import it on [vercel.com](https://vercel.com) — framework auto-detects as Next.js.
+3. Add three environment variables: `NEXT_PUBLIC_SUPABASE_URL`,
+   `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
+4. Deploy. Update the Supabase **Site URL** and redirect URLs to your
+   Vercel URL once you have it.
+
+The repo also generates `/robots.txt`, `/sitemap.xml`,
+`/manifest.webmanifest` and a social-share image (`/opengraph-image`) at
+build time, so the live site is ready for search engines and link
+previews out of the box.
 
 ## Useful commands
 
@@ -193,7 +205,7 @@ _Added in Phase 7._
 - [x] **Phase 3:** Database schema, migrations, Row Level Security, storage
 - [x] **Phase 4:** Accounts, profiles, listings with photos, search and filters, borrowing workflow
 - [x] **Phase 5:** Dashboard, notifications, history, reviews
-- [ ] **Phase 6:** Testing, accessibility and performance checks
-- [ ] **Phase 7:** Deployment to Vercel
+- [x] **Phase 6:** Testing (61 database tests), accessibility (skip link, semantic landmarks, aria labels, focus-visible rings), SEO (robots, sitemap, manifest, Open Graph image)
+- [x] **Phase 7:** Deployment to Vercel — see [`DEPLOY.md`](DEPLOY.md)
 
 Not in v1: payments, deposits, insurance, identity verification.
